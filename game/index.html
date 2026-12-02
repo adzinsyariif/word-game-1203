@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Surgeon — one sick letter, one letter swap</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app" aria-label="Word Surgeon game">
+  <header class="topbar">
+    <div class="brand">
+      <span class="cross" aria-hidden="true">✚</span>
+      <div>
+        <h1>WORD SURGEON</h1>
+        <p class="tagline">One sick letter. One letter swap. Save the word!</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-live="polite">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="streak" class="hud-value">×0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="time" class="hud-value">90</span></div>
+      <div class="hud-box"><span class="hud-label">SAVED</span><span id="saved" class="hud-value">0</span></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <!-- Start / how-to-play screen -->
+    <div id="screen-start" class="screen">
+      <div class="panel howto">
+        <h2>🩺 How to play</h2>
+        <ol>
+          <li>A patient word arrives with <strong>one sick letter</strong> glowing <span class="sick-demo">red</span>.</li>
+          <li><strong>Replace exactly that letter</strong> with a different letter so the result is a real word from the clinic word list.</li>
+          <li>Type a letter <kbd>A</kbd>–<kbd>Z</kbd> on your keyboard, or click the on-screen keyboard.</li>
+          <li>A good swap scores points (rare letters score more) and builds your <strong>streak multiplier</strong>. A bad swap costs 3 seconds and breaks the streak.</li>
+          <li>From level 2, some patients have <strong>two sick letters</strong> — type two letters.</li>
+          <li>Save <strong>12 words</strong> in 90 seconds to win. Run out of time first and the patient flatlines!</li>
+        </ol>
+        <p class="example">Example: <span class="tiles-demo"><b>C</b><b class="sick-demo">A</b><b>T</b></span> → press <kbd>O</kbd> → <span class="tiles-demo"><b>C</b><b class="good-demo">O</b><b>T</b></span> COT ✔</p>
+        <button id="btn-start" class="big-btn" type="button">▶ Start surgery</button>
+        <p class="controls-note">Controls: keyboard A–Z · mouse click · <kbd>Esc</kbd> pauses · <kbd>Enter</kbd> starts</p>
+      </div>
+    </div>
+
+    <!-- Play screen -->
+    <div id="screen-play" class="screen hidden">
+      <div class="patient-row">
+        <div class="patient-meta">
+          <span id="patient-no">Patient #1</span>
+          <span id="level-badge">Level 1</span>
+          <span id="target-note">Save 12 words to win</span>
+        </div>
+        <div class="progress-wrap" aria-label="Progress to 12 saved words">
+          <div id="progress-bar" class="progress-bar"></div>
+          <span id="progress-text" class="progress-text">0 / 12 saved</span>
+        </div>
+        <div id="tiles" class="tiles" aria-label="Patient word"></div>
+        <p id="prompt">Replace the <span class="sick-demo">sick letter</span> — type a letter!</p>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="history" class="history" aria-label="Saved words"></div>
+      </div>
+      <div id="keyboard" class="keyboard" aria-label="Letter keyboard"></div>
+      <div class="play-actions">
+        <button id="btn-hint" class="small-btn" type="button">💡 Hint (−5s)</button>
+        <button id="btn-pause" class="small-btn" type="button">⏸ Pause</button>
+        <button id="btn-how" class="small-btn" type="button">? How to play</button>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="screen-end" class="screen hidden">
+      <div class="panel end-panel">
+        <h2 id="end-title">Patient saved!</h2>
+        <p id="end-subtitle" class="end-subtitle"></p>
+        <div class="end-stats">
+          <div><span class="hud-label">FINAL SCORE</span><span id="end-score" class="end-value">0</span></div>
+          <div><span class="hud-label">WORDS SAVED</span><span id="end-saved" class="end-value">0</span></div>
+          <div><span class="hud-label">BEST STREAK</span><span id="end-streak" class="end-value">0</span></div>
+          <div><span class="hud-label">RANK</span><span id="end-rank" class="end-value">Intern</span></div>
+        </div>
+        <div id="end-words" class="end-words"></div>
+        <button id="btn-again" class="big-btn" type="button">↻ Play again</button>
+      </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="screen-pause" class="screen hidden overlay">
+      <div class="panel pause-panel">
+        <h2>⏸ Paused</h2>
+        <p>The patient is stable. Take a breath.</p>
+        <button id="btn-resume" class="big-btn" type="button">▶ Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">Word Surgeon · a tiny word game · words checked against the clinic word list · no network, all in your browser</footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
